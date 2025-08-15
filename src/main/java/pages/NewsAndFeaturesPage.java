@@ -9,7 +9,6 @@ import utils.ConfigReader;
 
 import java.time.Duration;
 import java.util.List;
-import java.util.Properties;
 
 public class NewsAndFeaturesPage {
     WebDriver driver;

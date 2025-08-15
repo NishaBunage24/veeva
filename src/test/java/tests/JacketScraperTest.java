@@ -1,6 +1,7 @@
 package tests;
 
 import base.BaseTest;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.MenJacketsPage;
@@ -31,8 +32,11 @@ public class JacketScraperTest extends BaseTest {
 
             warriorsShop.navigateToWarriorsShop();
             test.info("Navigated to Warriors Shop page");
+            Assert.assertEquals(ConfigReader.get("jacketsPageTitle"), driver.getTitle(),
+                    "Page title does not match");
 
             List<String> jacketData = jacketsPage.scrapeAllJackets();
+            Assert.assertFalse(jacketData.isEmpty(), "No jacket data found");
             test.info("Scraped jacket data from all pages");
 
             FileUtil.writeToFile(jacketData, ConfigReader.get("output.file"));
