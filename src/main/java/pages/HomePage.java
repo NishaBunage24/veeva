@@ -18,7 +18,7 @@ public class HomePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    public void navigateToJackets() throws InterruptedException {
+    public void navigateToJackets() {
         try {
             PageUtils pageUtils = new PageUtils(driver);
             pageUtils.closePresaleTicketDialog();

@@ -69,28 +69,4 @@ public class NewsAndFeaturesPage {
         }
         return count;
     }
-
-    // Select a sub-menu item from the subMenu
-    public void selectSubMenuItem(String subMenuItem) {
-        try {
-            WebElement subMenu1 = wait.until(ExpectedConditions.elementToBeClickable(By
-                    .linkText(subMenuItem)));
-            subMenu1.click();
-
-            WebElement subMenu = wait.until(ExpectedConditions.visibilityOfElementLocated(By
-                    .xpath("//nav[@aria-label='header-secondary-menu']//a[contains(@class,'DropdownChild')]")));
-            List<WebElement> items = subMenu.findElements(By
-                    .xpath("//nav[@aria-label='header-secondary-menu']//a[contains(@class,'DropdownChild')]"));
-            for (WebElement item : items) {
-                if (item.getText().equalsIgnoreCase(subMenuItem)) {
-                    item.click();
-                    return;
-                }
-            }
-            System.out.println("Clicked on :" + subMenuItem);
-        } catch (NoSuchElementException e) {
-            System.out.println("Sub-menu not found: " + e.getMessage());
-        }
-    }
-
 }
