@@ -21,10 +21,9 @@ public class NewsAndFeaturesPage {
     // Hover and click "New & Features" if needed
     public void clickNewAndFeatures() {
         try {
-            PageUtils pageUtils = new PageUtils(driver);
-            pageUtils.closePresaleTicketDialog();
+
             WebElement menuItem = driver.findElement(By
-                    .xpath("//nav[@aria-label='header-secondary-menu']//ul[@role='menubar']//span[text()='...']"));
+                    .xpath("//li[@class='menu-item']//span[text()='...']"));
             actions.moveToElement(menuItem).perform();
             Thread.sleep(6000); // Wait for the sub-menu to appear
 
