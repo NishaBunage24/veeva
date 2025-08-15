@@ -13,16 +13,18 @@ public class VideosTest extends BaseTest {
 
     @Test
     public void testVideos() {
-         test = extent.createTest("Scrape Jackets Test");
+        test = extent.createTest("Scrape Jackets Test");
 
         try {
             NewsAndFeaturesPage newsPage = new NewsAndFeaturesPage(driver);
             PageUtils pageUtils = new PageUtils(driver);
 
             pageUtils.closePresaleTicketDialog();
-            test.info("Closed any presale ticket dialog if present");
+            test.info("Closed presale ticket dialog if present");
 
             newsPage.clickNewAndFeatures();
+            System.out.println("Title of the page: " + driver.getTitle());
+            Assert.assertEquals("News & Media | Golden State Warriors", driver.getTitle(), "Page title does not match");
             test.info("Navigated to News and Features");
 
             List<WebElement> feeds = newsPage.getAllVideoFeeds();

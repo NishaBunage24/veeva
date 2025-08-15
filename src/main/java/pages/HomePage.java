@@ -16,6 +16,11 @@ public class HomePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    /**
+     * Clicks on the specified menu item in the shop.
+     *
+     * @param menuName The name of the menu item to click.
+     */
     public void clickOnMenu(String menuName) {
         try {
             WebElement shopMenu = wait.until(ExpectedConditions.visibilityOfElementLocated(By.linkText(menuName)));

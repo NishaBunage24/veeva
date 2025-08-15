@@ -17,6 +17,7 @@ public class MenJacketsPage extends BaseTest {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    // Method to scrape all jackets
     public List<String> scrapeAllJackets() {
         jacketDetails.add("price" + " | " + "title");
 
