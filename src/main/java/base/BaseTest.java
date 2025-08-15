@@ -1,15 +1,17 @@
 
 package base;
 
+import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.annotations.*;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeSuite;
 import utils.ConfigReader;
 import utils.ExtentManager;
-import com.aventstack.extentreports.ExtentReports;
 
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,7 +20,6 @@ public class BaseTest extends ExtentManager {
     protected static ExtentReports extent;
     protected static ExtentTest test;
     public List<String> jacketDetails = new ArrayList<>();
-    public ExtentManager extentManager = new ExtentManager();
 
     @BeforeSuite
     public void setupReport() {
