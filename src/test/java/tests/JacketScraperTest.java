@@ -15,10 +15,9 @@ public class JacketScraperTest extends BaseTest {
 
     @Test
     public void scrapeJacketsTest() {
-        test = extent.createTest("Scrape Jackets Test");
+        test = extent.createTest("Test Case 1:Scrape Jackets Test");
 
         try {
-
             HomePage homePage = new HomePage(driver);
             PageUtils pageUtils = new PageUtils(driver);
             MenJacketsPage jacketsPage = new MenJacketsPage(driver);

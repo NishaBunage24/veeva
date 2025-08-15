@@ -2,8 +2,8 @@
 <suite name="NBA Jacket Scraper Suite">
     <test name="Jacket Scraper Test">
         <classes>
-            <class name="tests.VideosTest" />
             <class name="tests.JacketScraperTest"/>
+            <class name="tests.VideosTest"/>
         </classes>
     </test>
 </suite>

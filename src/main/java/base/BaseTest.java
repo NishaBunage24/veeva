@@ -3,6 +3,8 @@ package base;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterClass;
@@ -20,6 +22,7 @@ public class BaseTest extends ExtentManager {
     protected static ExtentReports extent;
     protected static ExtentTest test;
     public List<String> jacketDetails = new ArrayList<>();
+    public static final Logger logger = LoggerFactory.getLogger(BaseTest.class);
 
     @BeforeSuite
     public void setupReport() {
@@ -33,7 +36,7 @@ public class BaseTest extends ExtentManager {
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.get(ConfigReader.get("base.url"));
-        System.out.println("Navigated to: " + ConfigReader.get("base.url"));
+        logger.info("Navigated to: {}", ConfigReader.get("base.url"));
     }
 
     @AfterSuite

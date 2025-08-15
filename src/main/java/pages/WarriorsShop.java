@@ -1,5 +1,6 @@
 package pages;
 
+import base.BaseTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
@@ -27,7 +28,7 @@ public class WarriorsShop {
             allWindows.forEach(window -> {
                 if (!window.equals(driver.getWindowHandle())) {
                     driver.switchTo().window(window);
-                    System.out.println("Switched to new window: " + window);
+                    BaseTest.logger.info("Switched to new window: {}", window);
                 }
             });
             Thread.sleep(4000); // Wait for the menu to expand

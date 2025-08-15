@@ -13,7 +13,7 @@ public class VideosTest extends BaseTest {
 
     @Test
     public void testVideos() {
-        test = extent.createTest("Scrape Jackets Test");
+        test = extent.createTest("Test Case 2:News and features Test");
 
         try {
             NewsAndFeaturesPage newsPage = new NewsAndFeaturesPage(driver);
@@ -22,11 +22,14 @@ public class VideosTest extends BaseTest {
             pageUtils.closePresaleTicketDialog();
             test.info("Closed presale ticket dialog if present");
 
+          //  pageUtils.setZoomLevel(80);
+          //  pageUtils.waitForPageToLoad();
             newsPage.clickNewAndFeatures();
-            System.out.println("Title of the page: " + driver.getTitle());
+            logger.info("Title of the page: {}", driver.getTitle());
             Assert.assertEquals("News & Media | Golden State Warriors", driver.getTitle(), "Page title does not match");
             test.info("Navigated to News and Features");
 
+           // pageUtils.setZoomLevel(100);
             List<WebElement> feeds = newsPage.getAllVideoFeeds();
             int totalFeeds = feeds.size();
             if (totalFeeds == 0) {
@@ -35,8 +38,8 @@ public class VideosTest extends BaseTest {
             }
 
             int feeds3DOrMore = newsPage.countFeedsWith3DOrMore(feeds);
-            test.info("Total video feeds: " + totalFeeds);
-            test.info("Feeds with ≥ 3d: " + feeds3DOrMore);
+            test.pass("Total video feeds: " + totalFeeds);
+            test.pass("Feeds with ≥ 3d: " + feeds3DOrMore);
 
         } catch (Exception e) {
             test.fail("Test failed due to: " + e.getMessage());

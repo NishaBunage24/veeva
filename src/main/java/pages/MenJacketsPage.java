@@ -17,9 +17,10 @@ public class MenJacketsPage extends BaseTest {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    // Method to scrape all jackets
+    /**
+     * List to store jacket details in the format "price | title"
+     */
     public List<String> scrapeAllJackets() {
-        jacketDetails.add("price" + " | " + "title");
 
         while (true) {
             wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//div[@class='product-card row']")));

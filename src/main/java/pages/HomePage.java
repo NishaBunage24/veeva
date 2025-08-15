@@ -1,6 +1,7 @@
 
 package pages;
 
+import base.BaseTest;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -25,14 +26,13 @@ public class HomePage {
         try {
             WebElement shopMenu = wait.until(ExpectedConditions.visibilityOfElementLocated(By.linkText(menuName)));
             shopMenu.click();
-            System.out.println("Shop menu clicked");
-            System.out.println("Before Title: " + driver.getTitle());
+            BaseTest.logger.info("Shop menu clicked: {}", menuName);
         } catch (NoSuchElementException e) {
-            System.out.println("Element not found: " + e.getMessage() + e.getCause());
+            BaseTest.logger.info("Element not found: {}", e.getMessage(), e.getCause());
         } catch (TimeoutException e) {
-            System.out.println("Element not found within the timeout period: " + e.getMessage());
+            BaseTest.logger.info("Element not found within the timeout period: {}", e.getMessage());
         } catch (Exception e) {
-            System.out.println("An unexpected error occurred: " + e.getMessage());
+            BaseTest.logger.info("An unexpected error occurred: {}", e.getMessage());
         }
     }
 }

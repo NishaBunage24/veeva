@@ -1,6 +1,7 @@
 
 package utils;
 
+import base.BaseTest;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
@@ -11,7 +12,6 @@ public class ExtentManager {
     public static ExtentReports getInstance() {
         if (extent == null) {
             extent = new ExtentReports();
-            System.out.println("Initializing ExtentReports..." + extent);
 
             ExtentSparkReporter sparkReporter = new ExtentSparkReporter("test-output/ExtentReport.html").viewConfigurer()
                     .viewOrder()
