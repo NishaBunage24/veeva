@@ -1,13 +1,13 @@
 package tests;
 
 import base.BaseTest;
-import com.aventstack.extentreports.MediaEntityBuilder;
 import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.MenJacketsPage;
+import pages.PageUtils;
+import pages.WarriorsShop;
 import utils.FileUtil;
 import utils.ConfigReader;
-import com.aventstack.extentreports.ExtentTest;
 
 import java.util.List;
 
@@ -18,12 +18,21 @@ public class JacketScraperTest extends BaseTest {
         test = extent.createTest("Scrape Jackets Test");
 
         try {
-            System.out.println("Is extent Null? " + extent== null);
+
             HomePage homePage = new HomePage(driver);
-            homePage.navigateToJackets();
-            test.info("Navigated to Jackets section");
-            System.out.println("Is extent Null? " + extent== null);
+            PageUtils pageUtils = new PageUtils(driver);
             MenJacketsPage jacketsPage = new MenJacketsPage(driver);
+            WarriorsShop warriorsShop = new WarriorsShop(driver);
+
+            pageUtils.closePresaleTicketDialog();
+            test.info("Closed presale ticket dialog if it was present");
+
+            homePage.clickOnMenu("SHOP");
+            test.info("Clicked on SHOP menu");
+
+            warriorsShop.navigateToWarriorsShop();
+            test.info("Navigated to Warriors Shop page");
+
             List<String> jacketData = jacketsPage.scrapeAllJackets();
             test.info("Scraped jacket data from all pages");
 

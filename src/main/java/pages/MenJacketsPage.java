@@ -39,7 +39,6 @@ public class MenJacketsPage extends BaseTest {
                 System.out.println("An error occurred while scraping jackets: " + e.getMessage());
             }
 
-            ( (TakesScreenshot) driver).getScreenshotAs(OutputType.BASE64);
             try {
                 WebElement nextBtn = driver.findElement(By.cssSelector("li.next-page"));
                 if (nextBtn.getAttribute("class").contains("disabled")) break;
